@@ -102,4 +102,22 @@
   <scm>
     <tag>3.3.1-rc1</tag>
   </scm>
+
+  <profiles>
+    <profile>
+      <id>tree-merge</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <forkCount>1</forkCount>
+              <argLine>-Xmx4g -Djava.awt.headless=true -XX:AOTCacheOutput=${project.basedir}/cache.aot -XX:+AOTClassLinking</argLine>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
